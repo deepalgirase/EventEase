@@ -1,0 +1,505 @@
+﻿<Window x:Class="EventEase.BookingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="EventEase - Select Seats"
+        Height="900"
+        Width="1400"
+        Background="#F5F7FA"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+
+        <!-- Card Shadow Effect -->
+        <DropShadowEffect x:Key="CardShadow" 
+                         Color="Black" 
+                         Direction="270" 
+                         ShadowDepth="2" 
+                         Opacity="0.05" 
+                         BlurRadius="10"/>
+
+        <!-- Seat Button Styles -->
+        <Style x:Key="SeatButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="45"/>
+            <!-- Increased from 40 to 45 -->
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="11"/>
+            <!-- Slightly smaller font -->
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                        CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                    VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Available Seat Style -->
+        <Style x:Key="SeatAvailable" TargetType="Button" BasedOn="{StaticResource SeatButtonStyle}">
+            <Setter Property="Background" Value="#10B981"/>
+            <!-- Green -->
+        </Style>
+
+        <!-- Selected Seat Style -->
+        <Style x:Key="SeatSelected" TargetType="Button" BasedOn="{StaticResource SeatButtonStyle}">
+            <Setter Property="Background" Value="Black"/>
+        </Style>
+
+        <!-- Occupied Seat Style -->
+        <Style x:Key="SeatOccupied" TargetType="Button" BasedOn="{StaticResource SeatButtonStyle}">
+            <Setter Property="Background" Value="#D1D5DB"/>
+            <!-- Gray -->
+            <Setter Property="IsEnabled" Value="False"/>
+            <Setter Property="Cursor" Value="Arrow"/>
+        </Style>
+
+        <!-- Premium Seat Style -->
+        <Style x:Key="SeatPremium" TargetType="Button" BasedOn="{StaticResource SeatButtonStyle}">
+            <Setter Property="Background" Value="#3B82F6"/>
+            <!-- Blue -->
+        </Style>
+
+        <!-- Standard Seat Style -->
+        <Style x:Key="SeatStandard" TargetType="Button" BasedOn="{StaticResource SeatButtonStyle}">
+            <Setter Property="Background" Value="#F59E0B"/>
+            <!-- Orange -->
+        </Style>
+
+        <!-- General Seat Style -->
+        <Style x:Key="SeatGeneral" TargetType="Button" BasedOn="{StaticResource SeatButtonStyle}">
+            <Setter Property="Background" Value="#EF4444"/>
+            <!-- Red -->
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ================= HEADER ================= -->
+        <Border Height="70" VerticalAlignment="Top">
+            <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF1E4ED8" Offset="1"/>
+                    <GradientStop Color="#FF0F0F46"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid Margin="30,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo -->
+                <TextBlock Text="🎟 EventEase"
+                          FontSize="24"
+                          FontWeight="Bold"
+                          VerticalAlignment="Center"
+                          Foreground="White" HorizontalAlignment="Left" Width="183" Grid.ColumnSpan="2"/>
+
+                <!-- Navigation -->
+                <StackPanel Orientation="Horizontal"
+                           Grid.Column="1"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center">
+
+                    <Border CornerRadius="20" Background="Black" Padding="10,3" Margin="0,0,10,0" Width="124">
+                        <Button x:Name="btnEvents" 
+                           Content="🏠 Events"
+                           Height="35"
+                           Margin="0,0,3,0" 
+                           Foreground="White" 
+                           Background="Black" 
+                           FontWeight="Bold"
+                           BorderThickness="0"
+                           Click="btnEvents_Click"/>
+                    </Border>
+
+
+                    <Border CornerRadius="20" Background="White" Padding="10,3" Margin="0,0,10,0" Width="124">
+                        <Button x:Name="btnMyBookings"
+                           Content="🗓 My Bookings"
+                           Height="35"
+                           Background="White"
+                           Foreground="Black"
+                           BorderBrush="White"
+                           BorderThickness="1"
+                           Click="btnMyBookings_Click" FontWeight="Bold"/>
+                    </Border>
+
+                </StackPanel>
+
+                <!-- Right Side: User Info + Logout -->
+                <StackPanel Grid.Column="2"
+                           Orientation="Horizontal"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right">
+
+                    <!-- User Info -->
+                    <StackPanel Orientation="Horizontal"
+                               VerticalAlignment="Center"
+                               Margin="0,0,15,0">
+                        <TextBlock Text="👤"
+                                  FontSize="14"
+                                  Margin="0,0,6,0"
+                                  Foreground="White"/>
+
+                        <TextBlock x:Name="lblEmail"
+                                  FontSize="14"
+                                  Foreground="White"
+                                  VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Border CornerRadius="20" Background="#FF530000" Padding="10,3" Margin="0,0,10,0" Width="124">
+                        <!-- Logout Button -->
+                        <Button x:Name="btnLogout"
+                           Content="📤 Logout"
+                           Width="103"
+                           Height="35"
+                           Background="#FF530000"
+                           Foreground="White"
+                           BorderThickness="0"
+                           Click="btnLogout_Click" FontWeight="Bold"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <ScrollViewer Grid.Row="1"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Auto"
+                     Background="#F4FAFF"
+                     Padding="40">
+
+            <StackPanel MaxWidth="1200" HorizontalAlignment="Center">
+
+                <!-- BACK LINK -->
+                <TextBlock Text="← Back to Event Details"
+                          Foreground="#2563EB"
+                          FontSize="16"
+                          Cursor="Hand"
+                          Margin="0,0,0,20"
+                          MouseDown="Back_Click"/>
+
+                <!-- Event Title -->
+                <TextBlock x:Name="txtEventName" 
+                          Text="Loading Event Name..."
+                          FontSize="48"
+                          FontWeight="Bold"
+                          Foreground="#1E3A8A"
+                          Margin="0,0,0,5"
+                          HorizontalAlignment="Center"/>
+
+                <!-- Date and Time -->
+                <TextBlock x:Name="txtEventDateTime" 
+                          Text="{Binding EventDateTime, StringFormat='{}{0:dddd, MMMM d, yyyy • h:mm tt}'}"
+                          FontSize="16"
+                          Foreground="#4B5563"
+                          Margin="0,0,0,10"
+                          HorizontalAlignment="Center"/>
+
+                <!-- Venue -->
+                <TextBlock x:Name="txtVenue" 
+                          Text=""
+                          FontSize="14"
+                          Foreground="#6B7280"
+                          Margin="0,0,0,30"
+                          HorizontalAlignment="Center"/>
+
+                <!-- STAGE -->
+                <Border Background="#1F2937"
+                        CornerRadius="8"
+                        Padding="15"
+                        Margin="0,0,0,40"
+                        Width="1055"
+                        HorizontalAlignment="Center">
+                    <TextBlock Text="STAGE / SCREEN"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              FontWeight="Bold"
+                              FontSize="16"
+                              Foreground="White"/>
+                </Border>
+
+                <!-- SEATING LAYOUT SECTION -->
+                <Border Background="White"
+                        CornerRadius="10"
+                        Padding="25"
+                        BorderBrush="#E0E0E0"
+                        BorderThickness="1"
+                        Margin="0,0,0,30"
+                        Effect="{StaticResource CardShadow}" Width="1108">
+
+                    <StackPanel>
+                        <!-- Header -->
+                        <Grid Margin="0,0,0,20">
+                            <TextBlock Text="Select Your Seats" 
+                                      FontSize="24" 
+                                      FontWeight="Bold" 
+                                      Foreground="#1E3A8A"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Center"/>
+
+                            <Border Background="#F3F4F6"
+                                    CornerRadius="15"
+                                    Padding="10,5"
+                                    HorizontalAlignment="Right">
+                                <TextBlock x:Name="txtTotalSeats" 
+                                          Text="200 Seats" 
+                                          FontSize="16"
+                                          Foreground="#4B5563"/>
+                            </Border>
+                        </Grid>
+
+                        <!-- Seating Grid Area -->
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                                     HorizontalScrollBarVisibility="Auto" 
+                                     Height="500"
+                                     Margin="0,0,0,20">
+
+                            <StackPanel Margin="20">
+                                <!-- The seating grid will be generated dynamically -->
+                                <Grid x:Name="SeatGrid"   
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Top"
+                                     ShowGridLines="False"/>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Legend / Seat Breakdown -->
+                        <StackPanel Orientation="Horizontal" 
+                                   HorizontalAlignment="Center" 
+                                   Margin="0,20,0,0">
+
+                            <!-- VIP -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,20,5">
+                                <Border Width="16" Height="16" Background="#10B981" CornerRadius="4" Margin="0,0,5,0"/>
+                                <TextBlock x:Name="txtVIPInfo" Text="VIP (20 seats) - ₹1000" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <!-- Premium -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,20,5">
+                                <Border Width="16" Height="16" Background="#3B82F6" CornerRadius="4" Margin="0,0,5,0"/>
+                                <TextBlock x:Name="txtPremiumInfo" Text="Premium (40 seats) - ₹750" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <!-- Standard -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,20,5">
+                                <Border Width="16" Height="16" Background="#F59E0B" CornerRadius="4" Margin="0,0,5,0"/>
+                                <TextBlock x:Name="txtStandardInfo" Text="Standard (60 seats) - ₹500" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <!-- General -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <Border Width="16" Height="16" Background="#EF4444" CornerRadius="4" Margin="0,0,5,0"/>
+                                <TextBlock x:Name="txtGeneralInfo" Text="General (80 seats) - ₹250" FontSize="12" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Seat Status Legend -->
+                        <StackPanel Orientation="Horizontal" 
+                                   HorizontalAlignment="Center" 
+                                   Margin="0,15,0,0">
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
+                                <Border Width="16" Height="16" CornerRadius="4" Margin="0,0,5,0">
+                                    <Border.Background>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="#FF102CB9"/>
+                                            <GradientStop Color="#FFFF0051" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                                <TextBlock Text="Available" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
+                                <Border Width="16" Height="16" Background="Black" CornerRadius="4" Margin="0,0,5,0"/>
+                                <TextBlock Text="Selected" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="16" Height="16" Background="#D1D5DB" CornerRadius="4" Margin="0,0,5,0"/>
+                                <TextBlock Text="Occupied" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- PRICE TIERS & BOOKING SUMMARY SECTION -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Price Tiers List -->
+                    <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                        <TextBlock Text="💰 Price Tiers"
+                                  FontSize="20"
+                                  FontWeight="Bold"
+                                  Foreground="#1E3A8A"
+                                  Margin="0,0,0,15"/>
+
+                        <ItemsControl x:Name="PriceTiersList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="White"
+                                            CornerRadius="8"
+                                            Padding="15"
+                                            Margin="0,0,0,10"
+                                            BorderBrush="#E5E7EB"
+                                            BorderThickness="1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding TierName}"
+                                                          FontWeight="Bold"
+                                                          Foreground="{Binding ColorCode}"/>
+                                                <TextBlock Text="{Binding AvailableSeatsText}"
+                                                          FontSize="12"
+                                                          Foreground="#6B7280"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1"
+                                                      Text="{Binding PriceText}"
+                                                      FontWeight="Bold"
+                                                      FontSize="16"
+                                                      Foreground="#2563EB"
+                                                      VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <!-- Booking Summary -->
+                    <Border Grid.Column="1"
+                            Background="#F9FAFB"
+                            BorderBrush="#E5E7EB"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="20">
+                        <StackPanel>
+                            <TextBlock Text="📋 Booking Summary"
+                                      FontSize="20"
+                                      FontWeight="Bold"
+                                      Foreground="#1E3A8A"
+                                      Margin="0,0,0,15"/>
+
+                            <TextBlock x:Name="SummaryEventName"
+                                      Text=""
+                                      FontWeight="SemiBold"
+                                      FontSize="16"/>
+
+                            <TextBlock x:Name="SummaryEventDateTime"
+                                      Text=""
+                                      Foreground="#6B7280"
+                                      Margin="0,5,0,15"/>
+
+                            <TextBlock x:Name="SelectedSeatsText"
+                                      Text="Selected Seats: None"
+                                      Foreground="#4B5563"
+                                      Margin="0,0,0,10"/>
+
+                            <ItemsControl x:Name="SelectedSeatsList"
+                                         Margin="0,0,0,10"
+                                         MaxHeight="200"
+                                         ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,5,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding SeatDisplay}"/>
+                                            <TextBlock Grid.Column="1"
+                                                      Text="{Binding PriceText}"
+                                                      Foreground="#2563EB"
+                                                      FontWeight="SemiBold"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <Separator Margin="0,10"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Subtotal" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="1" 
+                                          x:Name="SubtotalText" 
+                                          Text="₹0" 
+                                          FontWeight="Bold" 
+                                          Foreground="#2563EB"/>
+                            </Grid>
+
+                            <Grid Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Service Fee (5%)" Foreground="#6B7280"/>
+                                <TextBlock Grid.Column="1" 
+                                          x:Name="ServiceFeeText" 
+                                          Text="₹0" 
+                                          Foreground="#6B7280"/>
+                            </Grid>
+
+                            <Separator Margin="0,10"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Total" 
+                                          FontSize="16" 
+                                          FontWeight="Bold"/>
+                                <TextBlock Grid.Column="1" 
+                                          x:Name="TotalText" 
+                                          FontSize="24" 
+                                          FontWeight="Bold" 
+                                          Foreground="#2563EB"/>
+                            </Grid>
+
+                            <Button x:Name="ProceedButton"
+                                    Content="Proceed to Payment →"
+                                    Height="50"
+                                    Background="#9CA3AF"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    FontSize="16"
+                                    FontWeight="Bold"
+                                    IsEnabled="False"
+                                    Margin="0,20,0,0"
+                                    Click="ProceedButton_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

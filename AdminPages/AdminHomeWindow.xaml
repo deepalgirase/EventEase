@@ -1,0 +1,337 @@
+﻿<Window x:Class="EventEase.AdminPages.AdminHomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EventEase.AdminPages"
+        xmlns:viewModels="clr-namespace:EventEase.ViewModels"
+        mc:Ignorable="d"
+        Title="EventEase - Admin Home"
+        Height="720"
+        Width="1200"
+        WindowStartupLocation="CenterScreen" 
+        WindowState="Maximized"
+        Background="#F4FAFF">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+
+        <!-- Event Card Template -->
+        <DataTemplate x:Key="EventCardTemplate">
+            <Border Background="White"
+                CornerRadius="12"
+                Margin="10"
+                Padding="15"
+                BorderBrush="#E0E0E0"
+                BorderThickness="1"
+                Width="320">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="8" Opacity="0.1" ShadowDepth="2"/>
+                </Border.Effect>
+                <StackPanel>
+                    <!-- Event Image Placeholder -->
+                    <Border Height="150" 
+                        Background="#E5E7EB" 
+                        CornerRadius="8"
+                        Margin="0,0,0,10">
+                        <Grid>
+                            <Image Source="{Binding EventImageSource}" 
+                               Stretch="UniformToFill"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center">
+                                <!-- Visibility="{Binding EventImageSource, Converter={StaticResource BooleanToVisibilityConverter}}"-->
+                                <Image.Style>
+                                    <Style TargetType="Image">
+                                        <Setter Property="Source" Value="/Assets/Images/placeholder-event.jpg"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementName=imgEvent, Path=Source}" Value="{x:Null}">
+                                                <Setter Property="Source" Value="/Assets/Images/placeholder-event.jpg"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Image.Style>
+                            </Image>
+
+                            <TextBlock Text="🎭" 
+                                   FontSize="48" 
+                                   HorizontalAlignment="Center" 
+                                   VerticalAlignment="Center"
+                                   Foreground="#9CA3AF"
+                                   Visibility="{Binding EventImageSource, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Event Name -->
+                    <TextBlock Text="{Binding EventName}"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Margin="0,0,0,5"
+                           TextWrapping="Wrap"/>
+
+                    <!-- Category Badge -->
+                    <Border Background="#E9D5FF"
+                        CornerRadius="4"
+                        Padding="8,2"
+                        Width="Auto"
+                        HorizontalAlignment="Left"
+                        Margin="0,0,0,8">
+                        <TextBlock Text="{Binding Category}" 
+                               Foreground="#6B21A8" 
+                               FontSize="11"
+                               FontWeight="SemiBold"/>
+                    </Border>
+
+                    <!-- Date & Time -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                        <TextBlock Text="📅 " Foreground="#4B5563" FontSize="12"/>
+                        <TextBlock Text="{Binding EventDate}" 
+                               FontSize="12"
+                               Foreground="#4B5563"/>
+                        <TextBlock Text=" • " Foreground="#4B5563" FontSize="12"/>
+                        <TextBlock Text="{Binding EventTime}" 
+                               FontSize="12"
+                               Foreground="#4B5563"/>
+                    </StackPanel>
+
+                    <!-- Venue -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="📍 " Foreground="#4B5563" FontSize="12"/>
+                        <TextBlock Text="{Binding Venue}"
+                               FontSize="12"
+                               Foreground="#4B5563"
+                               TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <!-- Price -->
+                    <TextBlock Text="{Binding Price, StringFormat='From ₹{0:N0}'}"
+                           Foreground="#2563EB"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Margin="0,5"/>
+
+                    <!-- View Details Button -->
+                    <Button Content="View Details"
+                        Height="38"
+                        Margin="0,5,0,0"
+                        Background="#2563EB"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Command="{Binding DataContext.ViewDetailsCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                        CommandParameter="{Binding}">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="6"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Top Navbar -->
+        <Border Height="70" VerticalAlignment="Top">
+            <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFBDA0FF" Offset="1"/>
+                    <GradientStop Color="#FF3F0084"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid Margin="20,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo -->
+                <TextBlock Text="🎟 EventEase "
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           VerticalAlignment="Center"/>
+
+                <!-- Navigation -->
+                <StackPanel Grid.Column="1" 
+                            Orientation="Horizontal" 
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                    <Border CornerRadius="20" Background="Black" Padding="10,3" Margin="0,0,10,0" Width="114">
+                        <Button Content="🏠 Events"
+                            Width="92"
+                            Height="35"
+                            Background="Black"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            BorderThickness="0"
+                            Command="{Binding NavigateToAdminPanelCommand}" HorizontalAlignment="Left"/>
+                    </Border>
+                    <Border CornerRadius="20" Background="White" Padding="10,3" Margin="0,0,10,0" Width="127">
+                        <Button x:Name="btnAdminPanel"
+                            Content="⚙ Admin Panel"
+                            Height="35"
+                            Background="White"
+                            Foreground="Black"
+                            BorderBrush="{x:Null}"
+                            BorderThickness="1"
+                            Command="{Binding NavigateToAdminPanelCommand}"
+                            FontWeight="Bold" Margin="0,0,4,0"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- Admin Info -->
+                <StackPanel Grid.Column="2" 
+                            Orientation="Horizontal" 
+                            VerticalAlignment="Center">
+                    <TextBlock Text="👤" 
+                               FontSize="16" 
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="0,0,5,0"/>
+                    <Label x:Name="lblEmail" 
+                           Content="{Binding AdminEmail}"
+                           Foreground="White"
+                           FontSize="14"
+                           VerticalAlignment="Center"
+                           Margin="0,0,15,0"/>
+
+                    <Border Background="Black"
+                            CornerRadius="12"
+                            Padding="10,3"
+                            Margin="0,0,15,0" Height="28">
+                        <TextBlock Text="Admin"
+                                   Foreground="White"
+                                   FontSize="12" Height="18"/>
+                    </Border>
+                    <Border CornerRadius="20" Background="#FF570404" Padding="10,3" Margin="0,0,10,0" Width="114">
+                        <Button x:Name="btnLogout"
+                            Content="📤 Logout"
+                            Width="80"
+                            Height="35"
+                            Background="#FF570404"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Command="{Binding LogoutCommand}" Click="btnLogout_Click"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <ScrollViewer Margin="0,70,0,0"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Background="#F4FAFF">
+
+            <StackPanel Margin="30">
+
+                <!-- Welcome Message -->
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock
+                               FontSize="32"
+                               FontWeight="Bold"
+                               Foreground="#6C44C5"><Run Text="🕵️"/><Run Text=" Discover Events"/></TextBlock>
+
+                    <Label x:Name="lblWelcome"
+                           Content="{Binding WelcomeMessage}"
+                           Grid.Column="1"
+                           FontSize="16"
+                           Foreground="#6C44C5"
+                           VerticalAlignment="Bottom"/>
+                </Grid>
+
+                <!-- Search and Filter -->
+                <Grid Margin="0,0,0,20" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="200"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="txtSearch"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             Height="45"
+                             FontSize="14"
+                             Padding="10,0" 
+                             VerticalAlignment="Center"/>
+
+                    <ComboBox x:Name="cmbCategory" 
+                              ItemsSource="{Binding Categories}"
+                              SelectedItem="{Binding SelectedCategory}"
+                              Grid.Column="1"
+                              Height="45"
+                              Margin="15,0,0,0" 
+                              VerticalAlignment="Center" 
+                              Foreground="Black" 
+                              FontWeight="Bold"/>
+                </Grid>
+
+                <!-- Event Count - Fix binding path -->
+                <TextBlock x:Name="txtEventCount" Text="{Binding FilteredEvents.Count, StringFormat='Found {0} events'}"
+                    Foreground="#2563EB"
+                    Margin="0,0,0,15"
+                    FontSize="14"/>
+
+                <!-- Loading Indicator -->
+                <Border x:Name="LoadingIndicator" HorizontalAlignment ="Stretch"
+                        Background="White"
+                        CornerRadius="12"
+                        Padding="30"
+                        Margin="10"
+                        Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <ProgressBar IsIndeterminate="True" 
+                                     Width="50" 
+                                     Height="50"
+                                     Foreground="#6C44C5"/>
+                        <TextBlock Text="Loading events..." 
+                                   Margin="0,15,0,0"
+                                   Foreground="#4B5563"
+                                   FontSize="14"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Events Grid -->
+                <ItemsControl x:Name="EventsItemsControl"
+                              ItemsSource="{Binding FilteredEvents}"
+                              ItemTemplate="{StaticResource EventCardTemplate}"
+                              Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+
+                <!-- No Events Found -->
+                <Border x:Name="NoEventsBorder"
+                        Background="White"
+                        CornerRadius="12"
+                        Padding="30"
+                        Margin="10"
+                        Visibility="{Binding FilteredEvents.Count, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=0}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="📭" 
+                                   FontSize="48" 
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="No events found" 
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="#4B5563"
+                                   Margin="0,10,0,5"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="Check back later for new events" 
+                                   Foreground="#6B7280"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

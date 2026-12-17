@@ -1,0 +1,6 @@
+<tls-info>
+    <server-certificate-cn>certificate-name</server-certificate-cn>
+    <server-certificate-thumbprint>your-thumbprint</server-certificate-thumbprint>
+    <enable>false</enable>
+    <protocol-version>tls12</protocol-version>
+</tls-info>

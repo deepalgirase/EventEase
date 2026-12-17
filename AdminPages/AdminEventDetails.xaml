@@ -1,0 +1,378 @@
+﻿<Window x:Class="EventEase.AdminPages.AdminEventDetails"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="EventEase - Event Details"
+        Height="720"
+        Width="1200"
+        WindowStartupLocation="CenterScreen" 
+        WindowState="Maximized"
+        Background="#F4FAFF"
+        FontFamily="Segoe UI">
+
+    <Grid>
+        <!-- Top Header Navbar -->
+        <Border Height="70" VerticalAlignment="Top">
+            <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFBDA0FF" Offset="1"/>
+                    <GradientStop Color="#FF3F0084"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid Margin="20,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo -->
+                <TextBlock Text="🎟 EventEase"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           VerticalAlignment="Center"/>
+
+                <!-- Navigation Buttons -->
+                <StackPanel Grid.Column="1" 
+                            Orientation="Horizontal" 
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                    <Border CornerRadius="20" Background="Black" Padding="10,3" Margin="0,0,10,0" Width="106">
+                        <Button Content="🏠 Events"
+                            Height="35"
+                            Background="Black"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="btnEvents_Click"/>
+                    </Border>
+
+                    <Border CornerRadius="20" Background="White" Padding="10,3" Margin="0,0,10,0" Width="146">
+                        <Button Content="⚙ Admin Panel"
+                            Width="120"
+                            Height="35"
+                            Background="White"
+                            Foreground="Black"
+                            BorderBrush="White"
+                            BorderThickness="1"
+                            Cursor="Hand"
+                            FontWeight="Bold" Click="Button_Click"/>
+                    </Border>
+
+                </StackPanel>
+
+                <!-- User Info & Logout -->
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right">
+                    <TextBlock x:Name="lblEmail"
+                               FontSize="14"
+                               Foreground="White" 
+                               VerticalAlignment="Center"
+                               Margin="0,0,15,0"/>
+
+                    <Border CornerRadius="20" Background="#FF530000" Padding="10,3" Margin="0,0,10,0" Width="124">
+                        <Button x:Name="btnLogout" 
+                            Content="📤 Logout"
+                            Width="105"
+                            Height="35"
+                            Background="#FF530000"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Click="btnLogout_Click"/>
+                    </Border>
+
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content - Scrollable -->
+        <ScrollViewer Margin="0,70,0,0"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Background="#F4FAFF">
+            <Grid Margin="40">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="400"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- LEFT COLUMN - Event Details -->
+                <StackPanel Margin="0,0,30,0">
+                    <!-- Back to Events Link -->
+                    <TextBlock Text="← Back to Events"
+                               Foreground="#2563EB"
+                               FontSize="16"
+                               FontWeight="Medium"
+                               Cursor="Hand"
+                               Margin="0,0,0,20"
+                               MouseLeftButtonDown="BackToEvents_Click"/>
+
+                    <!-- Event Image -->
+                    <Border Background="#E5E7EB"
+                            Height="350"
+                            CornerRadius="12"
+                            Margin="0,0,0,25"
+                            BorderBrush="#DDD"
+                            BorderThickness="1">
+                        <Image x:Name="imgEvent"
+                               Stretch="UniformToFill"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center">
+                            <Image.Style>
+                                <Style TargetType="Image">
+                                    <Setter Property="Source" Value="/Assets/Images/placeholder-event.jpg"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=imgEvent, Path=Source}" Value="{x:Null}">
+                                            <Setter Property="Source" Value="/Assets/Images/placeholder-event.jpg"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Image.Style>
+                        </Image>
+                    </Border>
+
+                    <!-- Event Category Badge -->
+                    <Border x:Name="borderCategory"
+                            Background="#E6F0FF"
+                            CornerRadius="20"
+                            Padding="12,6"
+                            Width="Auto"
+                            HorizontalAlignment="Left"
+                            Margin="0,0,0,15">
+                        <TextBlock x:Name="txtCategory" 
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#2563EB"/>
+                    </Border>
+
+                    <!-- Event Name -->
+                    <TextBlock x:Name="txtEventName" 
+                               FontSize="36"
+                               FontWeight="Bold"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,15"/>
+
+                    <!-- Date and Time -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock x:Name="txtDateTime" 
+                                   FontSize="16"
+                                   Foreground="#4B5563"
+                                   Margin="0,0,20,0"/>
+                    </StackPanel>
+
+                    <!-- Venue -->
+                    <TextBlock x:Name="txtVenue" 
+                               FontSize="16"
+                               Foreground="#4B5563"
+                               Margin="0,0,0,20"/>
+
+                    <!-- About This Event -->
+                    <TextBlock Text="About This Event"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0,20,0,10"/>
+                    <TextBlock x:Name="txtDescription" 
+                               TextWrapping="Wrap"
+                               Foreground="#4B5563"
+                               FontSize="15"
+                               LineHeight="24"
+                               Margin="0,0,0,25"/>
+                </StackPanel>
+
+                <!-- RIGHT COLUMN - Price Tiers -->
+                <StackPanel Grid.Column="1">
+                    <!-- Select Price Tier Header -->
+                    <TextBlock Text="Select Price Tier"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0,0,0,15"/>
+
+                    <!-- Price Tiers Container -->
+                    <ItemsControl x:Name="priceTiersItems">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="White"
+                                        CornerRadius="12"
+                                        Padding="20"
+                                        Margin="0,0,0,12"
+                                        BorderBrush="#E5E7EB"
+                                        BorderThickness="1">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Tier Name -->
+                                        <TextBlock Grid.Row="0" 
+                                                   Grid.Column="0"
+                                                   Text="{Binding TierName}"
+                                                   FontSize="20"
+                                                   FontWeight="Bold"
+                                                   Foreground="{Binding ColorCode, FallbackValue='#2563EB'}"/>
+
+                                        <!-- Seats Available -->
+                                        <TextBlock Grid.Row="1" 
+                                                   Grid.Column="0"
+                                                   Text="{Binding AvailableSeatsText}"
+                                                   FontSize="14"
+                                                   Foreground="#6B7280"
+                                                   Margin="0,5,0,0"/>
+
+                                        <!-- Price -->
+                                        <TextBlock Grid.Row="0" 
+                                                   Grid.RowSpan="2"
+                                                   Grid.Column="1"
+                                                   Text="{Binding PriceText}"
+                                                   FontSize="24"
+                                                   FontWeight="Bold"
+                                                   Foreground="#2563EB"
+                                                   VerticalAlignment="Center"
+                                                   Margin="20,0,0,0"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- View Seats & Book Button -->
+                    <Border CornerRadius="20" Background="#FF6C44C5" Padding="10,3" Margin="0,0,10,0" Width="386" Height="65" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform/>
+                                <SkewTransform AngleY="0.208"/>
+                                <RotateTransform/>
+                                <TranslateTransform Y="0.663"/>
+                            </TransformGroup>
+                        </Border.RenderTransform>
+                        <Button x:Name="btnViewSeatsAndBook"
+                            Content="View Seats &amp; Book"
+                            Background="#FF6C44C5"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Margin="0,1,0,3"
+                            Cursor="Hand"
+                            Click="btnViewSeatsAndBook_Click"/>
+                    </Border>
+
+                    <Separator Margin="0,20,0,20" Background="#E5E7EB" Height="1"/>
+
+                    <!-- Event Highlights Section -->
+                    <TextBlock Text="Event Highlights"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0,0,0,15"/>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Duration -->
+                        <TextBlock Grid.Row="0" Grid.Column="0" 
+                                   Text="Duration" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="#4B5563"
+                                   Margin="0,0,0,10"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" 
+                                   x:Name="txtDuration" 
+                                   Text="Approximately 2-3 hours"
+                                   Foreground="#1F2937"
+                                   Margin="0,0,0,10"/>
+
+                        <!-- Age Restriction -->
+                        <TextBlock Grid.Row="1" Grid.Column="0" 
+                                   Text="Age Restriction" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="#4B5563"
+                                   Margin="0,0,0,10"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" 
+                                   x:Name="txtAgeRestriction" 
+                                   Text="All ages welcome"
+                                   Foreground="#1F2937"
+                                   Margin="0,0,0,10"/>
+
+                        <!-- Parking -->
+                        <TextBlock Grid.Row="2" Grid.Column="0" 
+                                   Text="Parking" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="#4B5563"
+                                   Margin="0,0,0,10"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" 
+                                   x:Name="txtParking" 
+                                   Text="Available on-site"
+                                   Foreground="#1F2937"
+                                   Margin="0,0,0,10"/>
+
+                        <!-- Accessibility -->
+                        <TextBlock Grid.Row="3" Grid.Column="0" 
+                                   Text="Accessibility" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="#4B5563"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" 
+                                   x:Name="txtAccessibility" 
+                                   Text="Wheelchair accessible"
+                                   Foreground="#1F2937"/>
+                    </Grid>
+
+                    <!-- Admin Controls (Visible only to admin) -->
+                    <Border x:Name="adminControls"
+                            Background="#FFF3F3"
+                            CornerRadius="12"
+                            Padding="20"
+                            Margin="0,20,0,0"
+                            BorderBrush="#FFCDD2"
+                            BorderThickness="1"
+                            Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock Text="Admin Controls"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="#C62828"
+                                       Margin="0,0,0,15"/>
+
+                            <Button Content="Edit Event"
+                                    Background="#2196F3"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Padding="15,10"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    Margin="0,0,0,10"
+                                    Cursor="Hand"
+                                    Click="btnEditEvent_Click"/>
+
+                            <Button Content="View Bookings"
+                                    Background="#4CAF50"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Padding="15,10"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    Cursor="Hand"
+                                    Click="btnViewBookings_Click"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>

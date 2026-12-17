@@ -1,0 +1,248 @@
+﻿<Page x:Class="EventEase.Views.RegisterPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#EEF2FF">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+              HorizontalScrollBarVisibility="Disabled"
+              CanContentScroll="True">
+
+        <Grid Margin="40">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.1*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT PANEL -->
+            <Border Grid.Column="0"
+        CornerRadius="24,0,0,24">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#050A30" Offset="0"/>
+                        <GradientStop Color="#1E4ED8" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <StackPanel Margin="40">
+
+                    <TextBlock Text="🎟 EventEase"
+                   FontSize="30"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   Margin="0,0,0,30"/>
+
+                    <TextBlock Text="Welcome to Your Event Booking Platform"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Discover and book tickets for concerts, sports, theater, and more with ease."
+                   FontSize="14"
+                   Foreground="#DCE3FF"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,40"/>
+
+                    <!-- FEATURES -->
+                    <StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                            <Border Width="44" Height="44"
+                        CornerRadius="10"
+                        Background="#2E3A8C"
+                        Margin="0,0,15,0">
+                                <TextBlock Text="🎫"
+                               FontSize="20"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="Wide Selection"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="White"/>
+                                <TextBlock Text="Access thousands of events across multiple categories"
+                               FontSize="13"
+                               Foreground="#C7D2FE"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                            <Border Width="44" Height="44"
+                        CornerRadius="10"
+                        Background="#2E3A8C"
+                        Margin="0,0,15,0">
+                                <TextBlock Text="🔒"
+                               FontSize="20"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="Secure Booking"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="White"/>
+                                <TextBlock Text="Safe and encrypted payment processing"
+                               FontSize="13"
+                               Foreground="#C7D2FE"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="44" Height="44"
+                        CornerRadius="10"
+                        Background="#2E3A8C"
+                        Margin="0,0,15,0">
+                                <TextBlock Text="👤"
+                               FontSize="20"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                            </Border>
+                            <StackPanel>
+                                <TextBlock Text="Easy Management"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="White"/>
+                                <TextBlock Text="Manage all your bookings in one place"
+                               FontSize="13"
+                               Foreground="#C7D2FE"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ================= RIGHT PANEL ================= -->
+            <Border
+                Background="White"
+                CornerRadius="28"
+                Padding="40"
+                Margin="591,0,0,0" Height="800" VerticalAlignment="Center" Grid.ColumnSpan="2">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,-8,0,0">
+
+                    <StackPanel Margin="40">
+
+                        <!-- BACK TO HOME -->
+                        <TextBlock Text="← Back to Home"
+                               MouseLeftButtonDown="BackToHome_Click"
+                               Foreground="#2563EB"
+                               FontSize="14"
+                               Cursor="Hand"
+                               Margin="0,0,0,20"/>
+
+                        <!-- TOGGLE -->
+
+                        <TextBlock Text="Create Account"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Margin="0,0,0,8"/>
+
+                        <TextBlock
+                               Foreground="#6B7280"
+                               Margin="0,0,0,30"><Run Text="Create Account for free! "/><LineBreak/><Run Text="Join EventEase to start booking"/></TextBlock>
+
+                        <!-- FULL NAME -->
+                        <TextBlock Text="Full Name" FontWeight="SemiBold"/>
+                        <TextBox x:Name="FullNameTextBox" Height="44" MaxLength="50"
+                             Margin="0,6,0,18"
+                             Padding="12"
+                             Background="#F3F4F6"
+                             BorderThickness="0" />
+
+                        <!-- EMAIL -->
+                        <TextBlock Text="Email" FontWeight="SemiBold"/>
+                        <TextBox x:Name="EmailTextBox" MaxLength ="100"
+                             Margin="0,6,0,18"
+                             Padding="12"
+                             Background="#F3F4F6"
+                             BorderThickness="0"/>
+
+                        <!-- Contact no. -->
+
+                        <TextBlock Text="Contact Number" FontWeight="SemiBold"/>
+                        <TextBox x:Name="ContactTextBox" Height="44" MaxLength="10"
+                         Margin="0,6,0,18"
+                         Padding="12"
+                         Background="#F3F4F6"
+                         BorderThickness="0"/>
+
+                        <!-- PASSWORD -->
+                        <TextBlock Text="Password" FontWeight="SemiBold"/>
+                        <PasswordBox x:Name="PasswordBox" Height="44" MaxLength="20"
+                                 Margin="0,6,0,18"
+                                 Padding="12"
+                                 Background="#F3F4F6"
+                                 BorderThickness="0"/>
+
+                        <!-- CONFIRM PASSWORD -->
+                        <TextBlock Text="Confirm Password" FontWeight="SemiBold"/>
+                        <PasswordBox x:Name="ConfirmPasswordBox" Height="44" MaxLength="20"
+                                 Margin="0,6,0,18"
+                                 Padding="12"
+                                 Background="#F3F4F6"
+                                 BorderThickness="0"/>
+
+
+                        <!-- ADMIN CHECKBOX -->
+                        <CheckBox x:Name="AdminCheckBox"
+                        Content="Register as Administrator"
+                        Margin="0,12,0,4"
+                        Checked="AdminCheckBox_Checked"
+                        Unchecked="AdminCheckBox_Unchecked"/>
+
+
+                        <TextBlock Text="Requires a valid admin access code"
+                               Foreground="#6B7280"
+                               FontSize="12"
+                               Margin="24,0,0,10"/>
+
+                        <!-- ADMIN SECTION -->
+                        <StackPanel x:Name="AdminSection" Visibility="Collapsed" Margin="0,8,0,0">
+
+                            <TextBlock Text="Admin Access Code" FontWeight="SemiBold"/>
+                            <TextBox Height="44" MaxLength="20"
+                                 Name="AccessCodeTextBox"
+                                 Margin="0,6,0,6"
+                                 Padding="12"
+                                 Background="#F3F4F6"
+                                 BorderThickness="0"/>
+
+                            <Border Background="#FEF3C7"
+                                BorderBrush="#FACC15"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="12"
+                                Margin="0,0,0,14">
+                                <TextBlock Text="Demo Code: ADMIN2026"
+                                       Foreground="#92400E"
+                                       FontWeight="Bold"/>
+
+                            </Border>
+                        </StackPanel>
+
+                        <!-- TERMS -->
+                        <CheckBox x:Name="TermsCheckBox"
+                            Content="I agree to the Terms of Service and Privacy Policy"
+                              Margin="0,10,0,20" Checked="TermsCheckBox_Checked"/>
+
+                        <!-- SUBMIT BUTTON -->
+                        <Button Height="52" Name="CreateAccountButton"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Background="#020617"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Content="Create Account" IsEnabled="{Binding IsChecked, ElementName=TermsCheckBox}"
+                            Click="CreateAccount_Click" VerticalAlignment="Center" />
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+        </Grid>
+    </ScrollViewer>
+</Page>

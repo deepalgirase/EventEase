@@ -1,0 +1,131 @@
+﻿<Application x:Class="EventEase.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:EventEase.Converters"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+
+        <!-- Boolean to Visibility Converters -->
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        
+        
+        <!-- Event Card Template -->
+        <DataTemplate x:Key="EventCardTemplate">
+            <Border Background="White"
+                    CornerRadius="12"
+                    Margin="10"
+                    Padding="15"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="8" Opacity="0.1" ShadowDepth="2"/>
+                </Border.Effect>
+                <StackPanel>
+                    <!-- Image Placeholder -->
+                    <Border Height="130" 
+                            Background="#E5E7EB" 
+                            CornerRadius="8"
+                            Margin="0,0,0,10">
+                        <TextBlock Text="🎭" 
+                                   FontSize="40" 
+                                   HorizontalAlignment="Center" 
+                                   VerticalAlignment="Center"
+                                   Foreground="#9CA3AF"/>
+                    </Border>
+
+                    <!-- Event Name -->
+                    <TextBlock Text="{Binding EventName}"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Margin="0,0,0,5"
+                               TextWrapping="Wrap"/>
+
+                    <!-- Date & Time -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                        <TextBlock Text="📅 " Foreground="#4B5563"/>
+                        <TextBlock Text="{Binding EventDate, StringFormat='MM/dd/yyyy'}" 
+                                   FontSize="12"
+                                   Foreground="#4B5563"/>
+                    </StackPanel>
+
+                    <!-- Time -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                        <TextBlock Text="⏰ " Foreground="#4B5563"/>
+                        <TextBlock Text="{Binding EventTime}" 
+                                   FontSize="12"
+                                   Foreground="#4B5563"/>
+                    </StackPanel>
+
+                    <!-- Venue -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="📍 " Foreground="#4B5563"/>
+                        <TextBlock Text="{Binding Venue}"
+                                   FontSize="12"
+                                   Foreground="#4B5563"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <!-- Price -->
+                    <TextBlock Text="{Binding Price, StringFormat='From ₹{0:N0}'}"
+                               Foreground="#2563EB"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Margin="0,5"/>
+
+                    <!-- View Details Button -->
+                    <!-- In App.xaml - Using Command pattern -->
+                    <Button Content="View Details"
+                            Height="35"
+                            Margin="0,5,0,0"
+                            Background="#2563EB"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Command="{Binding DataContext.ViewDetailsCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                            CommandParameter="{Binding}">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="6"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <Style x:Key="HeaderButton" TargetType="Button">
+            <Setter Property="Margin" Value="15,0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style x:Key="LogoutButton" TargetType="Button">
+            <Setter Property="Padding" Value="15,6"/>
+        </Style>
+
+        <Style x:Key="SeatAvailable" TargetType="Button">
+            <Setter Property="Width" Value="42"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Background" Value="#DCFCE7"/>
+            <Setter Property="BorderBrush" Value="#22C55E"/>
+        </Style>
+
+        <Style x:Key="SeatOccupied" TargetType="Button">
+            <Setter Property="Width" Value="42"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Background" Value="#D1D5DB"/>
+        </Style>
+
+        <Style x:Key="TierCard" TargetType="Border">
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+    </Application.Resources>
+</Application>
