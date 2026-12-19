@@ -1,6 +1,6 @@
 # EventEase
 
-EventEase is an event management and booking application built with C# and .NET, featuring Google OAuth sign-in and user account management.
+EventEase is an Event Management and Booking Application built with C# and .NET, featuring Google OAuth sign-in and User Account Management.
 
 ## Prerequisites
 
